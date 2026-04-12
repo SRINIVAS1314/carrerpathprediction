@@ -1,0 +1,16 @@
+# Optional: run MySQL locally without installing the server
+# Usage: docker compose up -d
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: smartcareer-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: smartcareer
+    ports:
+      - "3306:3306"
+    volumes:
+      - smartcareer_mysql_data:/var/lib/mysql
+
+volumes:
+  smartcareer_mysql_data:
