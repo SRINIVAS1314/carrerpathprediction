@@ -10,10 +10,6 @@ export const ENGINEERING_BRANCHES = [
   { id: 'EE', label: 'Electrical Engineering (EE)', short: 'EE', icon: '⚡' },
   { id: 'ME', label: 'Mechanical Engineering (ME)', short: 'ME', icon: '⚙️' },
   { id: 'CE', label: 'Civil Engineering (CE)', short: 'CE', icon: '🏗️' },
-  { id: 'CHE', label: 'Chemical Engineering', short: 'Chem', icon: '⚗️' },
-  { id: 'BT', label: 'Biotechnology', short: 'Biotech', icon: '🧬' },
-  { id: 'AE', label: 'Aerospace Engineering', short: 'Aero', icon: '🛩️' },
-  { id: 'MTR', label: 'Mechatronics', short: 'Mecha', icon: '🤖' },
   { id: 'OTHER', label: 'Other', short: 'Other', icon: '📐' },
 ]
 
@@ -80,10 +76,6 @@ const CATEGORY_ORDER = {
   EE: ['ee', 'programming', 'data', 'cloud', 'tools', 'web', 'cyber', 'database'],
   ME: ['me', 'programming', 'data', 'tools', 'cloud', 'web', 'database', 'cyber'],
   CE: ['ce', 'programming', 'data', 'tools', 'database', 'web', 'cloud', 'cyber'],
-  CHE: ['programming', 'data', 'tools', 'database', 'cloud', 'web', 'cyber'],
-  BT: ['programming', 'data', 'tools', 'database', 'cloud', 'web', 'cyber'],
-  AE: ['programming', 'data', 'me', 'tools', 'cloud', 'web', 'database', 'cyber'],
-  MTR: ['ece', 'me', 'programming', 'data', 'tools', 'cloud', 'web', 'database', 'cyber'],
   OTHER: ['programming', 'web', 'data', 'database', 'cloud', 'cyber', 'tools'],
 }
 
@@ -101,10 +93,6 @@ const INTEREST_ORDER = {
   EE: ['ee-int', 'core', 'domains', 'creative', 'career'],
   ME: ['me-int', 'core', 'domains', 'creative', 'career'],
   CE: ['ce-int', 'core', 'domains', 'creative', 'career'],
-  CHE: ['core', 'domains', 'creative', 'career'],
-  BT: ['core', 'domains', 'creative', 'career'],
-  AE: ['me-int', 'core', 'domains', 'creative', 'career'],
-  MTR: ['ece-int', 'me-int', 'core', 'domains', 'creative', 'career'],
   OTHER: ['core', 'domains', 'creative', 'career'],
 }
 

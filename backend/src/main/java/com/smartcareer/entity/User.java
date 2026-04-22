@@ -1,6 +1,7 @@
 package com.smartcareer.entity;
 
 import jakarta.persistence.*;
+import java.time.Instant;
 
 /**
  * Application user — email is optional but must be unique when provided.
@@ -27,6 +28,9 @@ public class User {
     @Column(name = "branch", length = 16)
     private String branch;
 
+    @Column(name = "created_at")
+    private Instant createdAt = Instant.now();
+
     public User() {}
 
     public User(String name, String email, String password) {
@@ -45,4 +49,6 @@ public class User {
     public void setPassword(String password) { this.password = password; }
     public String getBranch() { return branch; }
     public void setBranch(String branch) { this.branch = branch; }
+    public Instant getCreatedAt() { return createdAt; }
+    public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
 }

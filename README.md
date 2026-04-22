@@ -44,7 +44,7 @@ smartcareer/
 | Area | Description |
 |------|-------------|
 | **CFPA (branch-aware)** | Weighted blend: **skills 35%**, **interests 25%**, **branch 20%**, **academics 10%**, **projects 10%**; legacy mappings in `cfpa-mappings.json`; projection + branch priors in `branch-career-config.json`. Results include **branch label**, **why-branch fit**, **cross-branch suggestions**, confidence, and skill/interest breakdowns (per career title). |
-| **Assessment** | **Engineering branch** (CSE, IT, ECE, EE, ME, CE, Chemical, Biotech, Aerospace, Mechatronics, Other), CGPA, 50+ skills, 50+ interests; branch-ordered categories and suggestions. |
+| **Assessment** | **Engineering branch** (CSE, IT, ECE, EE, ME, CE, Other), CGPA, 50+ skills, 50+ interests; branch-ordered categories and suggestions. |
 | **Dashboard & results** | Branch badge, charts, ranked careers, confidence, retake / change branch. |
 | **Career roadmap** | **POST /api/roadmap** with `career` + optional **`branch`**; rich steps from `BranchCareerMapping.json`, else `roadmaps.json`, else OpenAI (branch in prompt), else generic branch-aware steps. |
 | **Career assistant (chat)** | **POST /api/chat** with optional **`branch`**, **`skills`**, **`interests`**, **`topCareer`**; OpenAI when configured (branch-aware system prompt), else rule-based branch guidance. |
@@ -177,7 +177,7 @@ API base URL: `http://localhost:8080`
 
 **Login body:** `{ "identifier": "email-or-name", "password": "..." }` — response may include **`branch`** if set.
 
-**Predict body:** `{ "cgpa": number, "branch": "CSE", "technicalSkills": [...], "interests": [...], "projectExperience": "Beginner"|"Intermediate"|"Advanced", "certifications": "...", "preferredWorkType": "..." }` — **`branch`** required (codes such as `CSE`, `ME`, `CHE`, `BT`, `AE`, `MTR`, `OTHER`).
+**Predict body:** `{ "cgpa": number, "branch": "CSE", "technicalSkills": [...], "interests": [...], "projectExperience": "Beginner"|"Intermediate"|"Advanced", "certifications": "...", "preferredWorkType": "..." }` — **`branch`** required (codes such as `CSE`, `IT`, `ECE`, `EE`, `ME`, `CE`, `OTHER`).
 
 **Predict response (high level):** `topCareer`, `careerScores`, `rankedCareers`, `explanation`, **`branchCode`**, **`branchLabel`**, **`whyBranchFit`**, **`crossBranchSuggestions`**, **`confidencePercent`**, **`skillMatchBreakdown`**, **`interestMatchBreakdown`**.
 

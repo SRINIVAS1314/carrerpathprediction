@@ -62,7 +62,12 @@ export default function Login() {
   return (
     <div className="flex min-h-screen flex-col bg-page">
       <header className="border-b border-borderline bg-surface px-4 py-4 shadow-sm sm:px-8">
-        <Logo to="/login" size="md" />
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
+          <Logo to="/login" size="md" />
+          <Link className="text-sm font-semibold text-primary hover:text-sky-600 hover:underline" to="/admin/login">
+            Admin Login
+          </Link>
+        </div>
       </header>
 
       <div className="flex flex-1 items-center px-4 py-10 sm:px-6 sm:py-14">
@@ -129,7 +134,7 @@ export default function Login() {
                 {loading ? (
                   <span className="inline-flex items-center gap-2">
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                    Signing in…
+                    <span>Signing in...</span>
                   </span>
                 ) : (
                   'Sign in'

@@ -1,15 +1,19 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+/* eslint-disable react/prop-types */
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Dashboard from './pages/Dashboard'
+import AdminLogin from './pages/AdminLogin'
+import AdminDashboard from './pages/AdminDashboard'
 import CareerForm from './pages/CareerForm'
 import Results from './pages/Results'
 import Profile from './pages/Profile'
 import RoadmapPage from './pages/RoadmapPage'
 import Chatbot from './components/Chatbot'
+import { ADMIN_TOKEN_KEY } from './services/adminApi'
 
 function HomeRedirect() {
   const { isAuthenticated } = useAuth()
@@ -19,6 +23,12 @@ function HomeRedirect() {
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth()
   if (!isAuthenticated) return <Navigate to="/login" replace />
+  return children
+}
+
+function AdminProtectedRoute({ children }) {
+  const adminToken = localStorage.getItem(ADMIN_TOKEN_KEY)
+  if (!adminToken) return <Navigate to="/admin/login" replace />
   return children
 }
 
@@ -34,11 +44,23 @@ function AppShell({ children }) {
 }
 
 export default function App() {
+  const location = useLocation()
+  const hideChatbot = location.pathname.startsWith('/admin')
+
   return (
     <>
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
+      <Route path="/admin/login" element={<AdminLogin />} />
+      <Route
+        path="/admin/dashboard"
+        element={
+          <AdminProtectedRoute>
+            <AdminDashboard />
+          </AdminProtectedRoute>
+        }
+      />
       <Route
         path="/dashboard"
         element={
@@ -92,7 +114,7 @@ export default function App() {
       <Route path="/" element={<HomeRedirect />} />
       <Route path="*" element={<HomeRedirect />} />
     </Routes>
-    <Chatbot />
+    {!hideChatbot && <Chatbot />}
     </>
   )
 }

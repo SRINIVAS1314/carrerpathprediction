@@ -291,6 +291,7 @@ public class CareerFitPredictionService {
         }
         result.setTopCareer(topCareer);
         result.setExplanation(explanation);
+        result.setConfidence(confidence);
         careerResultRepository.save(result);
     }
 
@@ -325,7 +326,7 @@ public class CareerFitPredictionService {
                     latest.getCareerScoresJson(),
                     new TypeReference<>() {}
             );
-            Double confidence = null;
+            Double confidence = latest.getConfidence();
             Map<String, Double> skillBd = null;
             Map<String, Double> interestBd = null;
             String branchCode = null;
